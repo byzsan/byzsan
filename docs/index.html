@@ -3,99 +3,77 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#081320">
-  <title>Open Code Review · Two fixes by zsan425</title>
-  <meta name="description" content="Compare two merged fixes in alibaba/open-code-review. See what happens when the token budget changes during a wait and why a 40-byte Windows buffer needs 8-byte alignment.">
+  <meta name="theme-color" content="#0b1016">
+  <title>zsan425 — between silicon and software</title>
+  <meta name="description" content="The engineering notebook of zsan425. Embedded systems, C++ and AI inference.">
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="cases.css">
-  <script src="cases.js" defer></script>
+  <link rel="stylesheet" href="portfolio.css">
+  <script src="portfolio.js" defer></script>
 </head>
 <body>
-  <svg class="icons" aria-hidden="true">
-    <symbol id="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M4 4h12v12"/></symbol>
-    <symbol id="merge" viewBox="0 0 24 24"><circle cx="6" cy="4" r="2.6"/><circle cx="6" cy="20" r="2.6"/><circle cx="18" cy="12" r="2.6"/><path d="M6 6.6v10.8M6 7c0 3 3.4 5 9.4 5"/></symbol>
-  </svg>
-  <header>
-    <a class="signature" href="https://github.com/zsan425"><img width="24" height="24" src="mark.svg" alt="">zsan425</a>
-    <nav aria-label="On this page"><a href="#budget">Token budget</a><a href="#alignment">Windows cache</a></nav>
-    <a href="sky.html">Project sky <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="wordmark" href="./" aria-label="zsan425 home"><span class="mark" aria-hidden="true"></span>zsan<span>425</span></a>
+    <nav aria-label="Primary navigation">
+      <a href="#work">Work</a>
+      <a href="#contributions">Contributions</a>
+      <a href="https://github.com/zsan425">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
   </header>
-  <main>
-    <h1 class="sr">Two contributions to alibaba/open-code-review</h1>
-    <article id="budget">
-      <div class="source">
-        <a href="https://github.com/alibaba/open-code-review"><span>alibaba/</span>open-code-review</a>
-        <a href="https://github.com/alibaba/open-code-review/pull/2444"><svg aria-hidden="true"><use href="#merge"/></svg>Merged #2444</a>
-      </div>
-      <div class="hero">
-        <div>
-          <h2>One fewer request<br><em>after the wait.</em></h2>
-          <p>Another review could spend the remaining tokens while a job waited. I added a second budget check when a worker becomes available.</p>
+
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-index" aria-hidden="true"><span>00</span><i></i><span>FIELD NOTES / 2026</span></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Zsan / engineering notebook</p>
+        <h1 id="hero-title">Between silicon<br><em>and software.</em></h1>
+        <p class="lede">I build systems that stay understandable under pressure — from FreeRTOS control loops to Linux video pipelines and AI inference.</p>
+        <div class="hero-actions">
+          <a class="action action-primary" href="#work">Read the work <span aria-hidden="true">↓</span></a>
+          <a class="action" href="https://github.com/zsan425">Open GitHub <span aria-hidden="true">↗</span></a>
         </div>
-        <figure>
-          <figcaption>CLI regression · review requests</figcaption>
-          <div class="count before">Before<svg aria-hidden="true" viewBox="0 0 210 26"><path d="M10 13h189"/><circle cx="10" cy="13" r="5"/><circle cx="73" cy="13" r="5"/><circle cx="136" cy="13" r="5"/><circle class="ring" cx="199" cy="13" r="10"/><circle cx="199" cy="13" r="4"/></svg><b>4</b></div>
-          <div class="count after">After<svg aria-hidden="true" viewBox="0 0 210 26"><path d="M10 13h126"/><path stroke-dasharray="3 6" d="M148 13h40"/><circle cx="10" cy="13" r="5"/><circle cx="73" cy="13" r="5"/><circle cx="136" cy="13" r="5"/><path stroke-width="2" d="M193 7l12 12m0-12-12 12"/></svg><b>3</b></div>
-        </figure>
       </div>
-      <div class="switch" role="group" aria-label="Review dispatch" hidden>
-        <button aria-pressed="false" aria-controls="dispatch">Before the fix</button>
-        <button aria-pressed="true" aria-controls="dispatch">After the fix</button>
+      <div class="hero-mark">
+        <div class="signature-line">The world is made of stars<br>and the boundless sky.</div>
+        <span>PERSONAL SIGNATURE / 01</span>
       </div>
-      <ol id="dispatch" aria-label="Review dispatch steps" aria-live="polite" aria-atomic="true">
-        <li>Check budget<small>Enough tokens</small></li>
-        <li>Wait for a worker<small>Budget runs out</small></li>
-        <li class="change"><span>Check again<small>No tokens left</small></span><span hidden>No recheck<small>Earlier result reused</small></span></li>
-        <li class="change end"><span>Skip request<small>Release the slot</small></span><span hidden>Send request<small>Over budget</small></span></li>
-      </ol>
-      <div class="notes">
-        <details><summary>Test conditions</summary>
-          <p>In this CLI test the original version made four review requests in 3 of 3 runs. The fix made three in 5 of 5 runs on Windows and 5 of 5 on Linux. Grouping requests were counted separately.</p>
-          <p>The example illustrates one worker. The budget is still a soft limit. Reviews already running can finish. The PR records a separate race in the full test suite.</p>
-        </details>
-        <a href="https://github.com/alibaba/open-code-review/pull/2444/files">View changes <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </section>
+
+    <section class="signal shell" aria-label="Current direction">
+      <div><span class="label">CURRENT DIRECTION</span><strong>AI inference / systems software</strong></div>
+      <div><span class="label">TOOLS I RETURN TO</span><strong>C++ · Linux · FreeRTOS · Python</strong></div>
+      <div><span class="label">OPEN SOURCE</span><strong>3 merged pull requests</strong></div>
+    </section>
+
+    <section class="work shell" id="work" aria-labelledby="work-title">
+      <div class="section-head"><p class="eyebrow">01 / selected work</p><h2 id="work-title">Things I have been<br><em>making real.</em></h2><p class="section-note">Projects are ordered by the kind of engineering they ask for: control, throughput, then inference.</p></div>
+      <div class="work-list">
+        <a class="work-row" href="https://github.com/zsan425/ra6t2-freertos-battery-swap">
+          <span class="work-no">01</span><span class="work-main"><b>RA6T2 / battery swap</b><span>Two MCUs coordinate motion, battery management and recovery.</span></span><span class="work-meta">FreeRTOS<br>Renesas</span><span class="out" aria-hidden="true">↗</span>
+        </a>
+        <a class="work-row" href="https://github.com/zsan425/rk3588-dual-pipeline">
+          <span class="work-no">02</span><span class="work-main"><b>RK3588 / dual pipeline</b><span>One camera feed, two deadlines: H.264 recording and NPU inference.</span></span><span class="work-meta">C++17<br>V4L2 · RKNN</span><span class="out" aria-hidden="true">↗</span>
+        </a>
+        <a class="work-row" href="contributions.html">
+          <span class="work-no">03</span><span class="work-main"><b>Open Code Review / fixes</b><span>Two merged fixes for token budgets and Windows buffer alignment.</span></span><span class="work-meta">Go<br>Alibaba</span><span class="out" aria-hidden="true">↗</span>
+        </a>
       </div>
-    </article>
-    <article id="alignment">
-      <div class="source">
-        <a href="https://github.com/alibaba/open-code-review"><span>alibaba/</span>open-code-review</a>
-        <a href="https://github.com/alibaba/open-code-review/pull/2460"><svg aria-hidden="true"><use href="#merge"/></svg>Merged #2460</a>
+    </section>
+
+    <section class="contributions shell" id="contributions" aria-labelledby="contributions-title">
+      <div class="section-head compact"><p class="eyebrow">02 / public record</p><h2 id="contributions-title">Small changes.<br><em>Real repositories.</em></h2><p class="section-note">A contribution is useful when it can be followed back to a merged change.</p></div>
+      <div class="merge-list">
+        <a class="merge-row" href="https://github.com/alibaba/open-code-review/pull/2444"><span class="merge-status">MERGED</span><span><b>Recheck the token budget after waiting for a worker slot</b><small>alibaba / open-code-review · #2444</small></span><span class="out" aria-hidden="true">↗</span></a>
+        <a class="merge-row" href="https://github.com/alibaba/open-code-review/pull/2460"><span class="merge-status">MERGED</span><span><b>Align the Windows file information buffer</b><small>alibaba / open-code-review · #2460</small></span><span class="out" aria-hidden="true">↗</span></a>
+        <a class="merge-row" href="https://github.com/78/xiaozhi-esp32/pull/2549"><span class="merge-status">MERGED</span><span><b>Reject wake-word display names in non-build modes</b><small>78 / xiaozhi-esp32 · #2549</small></span><span class="out" aria-hidden="true">↗</span></a>
       </div>
-      <div class="hero">
-        <div>
-          <h2>Same 40 bytes.<br><em>Now aligned.</em></h2>
-          <p>Windows could reject a misaligned buffer, forcing the session cache to reread unchanged journals. I aligned the buffer to 8 bytes so the cache could check the file’s change time.</p>
-        </div>
-        <figure>
-          <figcaption>Windows amd64 · buffer alignment</figcaption>
-          <div class="count before">Before<div class="bytes" aria-hidden="true"></div><b>4 B</b></div>
-          <div class="count after">After<div class="bytes" aria-hidden="true"></div><b>8 B</b></div>
-        </figure>
-      </div>
-      <div class="switch" role="group" aria-label="Cache lookup" hidden>
-        <button aria-pressed="false" aria-controls="cache">Before the fix</button>
-        <button aria-pressed="true" aria-controls="cache">After the fix</button>
-      </div>
-      <ol id="cache" aria-label="Cache lookup steps" aria-live="polite" aria-atomic="true">
-        <li>List sessions<small>Unchanged journal</small></li>
-        <li class="change"><span>8-byte alignment<small>Buffer size stays 40 B</small></span><span hidden>4-byte alignment<small>40 B, possibly misaligned</small></span></li>
-        <li class="change"><span>Read change time<small>Cache entry validated</small></span><span hidden>Buffer rejected<small>No change time</small></span></li>
-        <li class="change end"><span>Reuse summary<small>Skip parsing</small></span><span hidden>Reparse journal<small>Same output, extra work</small></span></li>
-      </ol>
-      <div class="notes">
-        <details><summary>Test conditions</summary>
-          <p>A zero-length array of <code>atomic.Uint64</code> gives the buffer 8-byte alignment without adding storage. The diagram compares alignment requirements. The original layout could still land on an 8-byte boundary by chance.</p>
-          <p>On Windows amd64, ten targeted cache tests failed before the change. All ten passed in three runs with the race detector after the fix. The full suite passed 28 of 29 packages, with a timeout also observed on the original version. Windows arm64 was compile-checked only.</p>
-        </details>
-        <a href="https://github.com/alibaba/open-code-review/pull/2460/files">View changes <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-    </article>
-    <section aria-labelledby="projects">
-      <h2 id="projects">My projects</h2>
-      <a class="project" href="https://github.com/zsan425/rk3588-dual-pipeline"><b>RK3588 Dual Pipeline</b><span>H.264 recording and NPU inference from a single camera feed.</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      <a class="project" href="https://github.com/zsan425/ra6t2-freertos-battery-swap"><b>RA6T2 Battery Swap</b><span>Two microcontrollers coordinate motion and battery management.</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </section>
+
+    <section class="closing shell" aria-labelledby="closing-title">
+      <p class="eyebrow">03 / next horizon</p><h2 id="closing-title">Make the path<br><em>faster to trust.</em></h2><p>Learning Linux C++, model fundamentals and deployment by building one inference project end to end.</p><a class="action action-primary" href="https://github.com/zsan425">Follow the trail <span aria-hidden="true">↗</span></a>
     </section>
   </main>
-  <footer><a href="sky.html">The world is made of stars and the boundless sky. <svg aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+
+  <footer class="site-footer shell"><span>zsan425 · Harbin Institute of Technology</span><span>Built with quiet attention.</span></footer>
 </body>
 </html>
